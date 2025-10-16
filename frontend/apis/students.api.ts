@@ -30,6 +30,7 @@ export interface UpdateUserDto {
 }
 
 export interface CreateStudentDto {
+    id?: string
     name: string;
     birthDate: string;
     sex: Sex;
@@ -41,7 +42,7 @@ export interface CreateStudentDto {
     ]
     cpf: string
 }
-export async function createStudent(data: CreateUserDto) {
+export async function createStudent(data: CreateStudentDto) {
     try {
         const res = await fetch(API, {
             method: "POST", headers: {
