@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { User } from './entities/user.entity';
+import { Student } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOperator, ILike, In, Like, Repository } from 'typeorm';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateAlunoDto } from './dto/create-user.dto';
 import { Contact } from './entities/contact.entity';
 import { ContactType } from './enum';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { UpdateAlunoDto } from './dto/update-user.dto';
 
 interface FindAll {
   search: string
@@ -13,14 +13,14 @@ interface FindAll {
 @Injectable()
 export class UserService {
   constructor(
-    @InjectRepository(User)
-    private usersRepository: Repository<User>,
+    @InjectRepository(Student)
+    private usersRepository: Repository<Student>,
 
     @InjectRepository(Contact)
     private contactsRepository: Repository<Contact>
   ) { }
-  async create(createUserDto: CreateUserDto) {
-    return await this.usersRepository.save({
+  async create(createUserDto: CreateAlunoDto) {
+    const user = await this.usersRepository.save({
       cpf: createUserDto.cpf,
       birthDate: createUserDto.birthDate,
       sex: createUserDto.sex,
@@ -28,26 +28,12 @@ export class UserService {
       nationality: createUserDto.nationality,
       contacts: createUserDto.contacts
     })
-
-    // return await this.usersRepository.findOne({
-    //   relations: {
-    //     contacts: true
-    //   },
-    //   where: {
-    //     id: user.id,
-    //   },
-    // })
+    return user
+    
   }
 
   findAll(params: FindAll) {
-    const search = params.search.trim()
     return this.usersRepository.find({
-      // where: [{
-      // name: ILike(search),
-      // cpf: ILike(search),
-      // nationality: Like(params.search),
-      // sex: Like(params.search),
-      // }]
       relations: { contacts: true }
     });
   }
@@ -60,7 +46,7 @@ export class UserService {
     })
   }
 
-  async update(id: number, dto: UpdateUserDto) {
+  async update(id: number, dto: UpdateAlunoDto) {
     await this.usersRepository.update(id, {
       cpf: dto.cpf,
       birthDate: dto.birthDate,
@@ -100,7 +86,22 @@ export class UserService {
       }
     })
   }
-  remove(id: number) {
+  async remove(id: number) {
+    const user = await this.usersRepository.findOne({
+      where: {
+        id: id
+      }
+    })
+    if (!user) {
+      return "Falha ao procurar usuário"
+    }
+    const contacts = await this.contactsRepository.findBy({
+      user: user
+    })
+    await contacts.forEach(async element => {
+      await this.contactsRepository.delete(element.id)
+    });
+    await this.contactsRepository.delete(contacts)
     return this.usersRepository.delete(id)
   }
 }

@@ -1,14 +1,19 @@
+import { ContactType, Nationality, Sex } from "../enum";
+
 export interface Student {
     id: number
-    nomeCompleto: string
+    name: string;
+    birthDate: Date;
+    sex: Sex;
+    nationality: Nationality;
+    contacts: [
+        type: ContactType,
+        value: string,
+        id?: number,
+    ]
     cpf: string
-    sexo: string
-    dataNascimento: string
-    nomeResponsavel: string
-    tipoResponsavel: string
-    endereco: Endereco
-    contatos: Contatos
 }
+
 
 export interface Endereco {
     id: number

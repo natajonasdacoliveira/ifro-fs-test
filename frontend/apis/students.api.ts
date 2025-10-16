@@ -1,27 +1,47 @@
-const API = "https://apidesafio.ahfwml.live/api/criancas"
+import { ContactType, Nationality, Sex } from "../app/enum";
 
+const API = "http://localhost:3000/aluno"
+
+export interface CreateUserDto {
+    name: string;
+    birthDate: Date;
+    sex: Sex;
+    nationality: Nationality;
+    contacts: [
+        type: ContactType,
+        value: string,
+        id?: number,
+    ]
+    cpf: string
+}
+
+export interface UpdateUserDto {
+    id: number
+    name: string;
+    birthDate: Date;
+    sex: Sex;
+    nationality: Nationality;
+    contacts: {
+        id?: number,
+        type: ContactType,
+        value: string
+    }
+    cpf: string
+}
 
 export interface CreateStudentDto {
-    nomeCompleto: string
+    name: string;
+    birthDate: string;
+    sex: Sex;
+    nationality: Nationality;
+    contacts: [
+        type: ContactType,
+        value: string,
+        id?: number,
+    ]
     cpf: string
-    sexo: string
-    dataNascimento: string
-    nomeResponsavel: string
-    tipoResponsavel: string
-    endereco: {
-        cep: string
-        logradouro: string
-        numero: string
-        bairro: string
-        municipio: string
-        uf: string
-    }
-    contatos: {
-        email: string
-        telefones: string[]
-    }
 }
-export async function createStudent(data: CreateStudentDto) {
+export async function createStudent(data: CreateUserDto) {
     try {
         const res = await fetch(API, {
             method: "POST", headers: {

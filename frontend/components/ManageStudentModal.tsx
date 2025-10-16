@@ -5,8 +5,9 @@ import { DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import 'dayjs/locale/pt-br';
 import dayjs, { Dayjs } from "dayjs";
-import { createStudent, CreateStudentDto, patchStudent } from "@/apis/students.api";
-import { Student } from "@/models/models";
+import { createStudent, CreateStudentDto, patchStudent } from "../apis/students.api"
+import { Student } from "../app/models/models";
+import { Nationality, Sex } from "../app/enum";
 
 interface ManageStudentModalProps {
     open: boolean
@@ -74,47 +75,13 @@ export default function ManageStudentModal({
     useEffect(() => {
         setActiveStep(0)
         setStudentName({
-            data: student?.nomeCompleto ?? '',
+            data: student?.name ?? '',
             error: false,
             helperText: ''
         })
 
-        setPhone({
-            data: student?.contatos.telefones[0] ?? "",
-            error: false, helperText: ""
-        })
-        setContactEmail({
-            data: student?.contatos.email ?? '',
-            error: false,
-            helperText: ''
-        })
-        setNumber({
-            data: +(student?.endereco.numero ?? 0),
-            error: false,
-            helperText: ''
-        })
-        setBairro({
-            data: student?.endereco.bairro ?? '',
-            error: false,
-            helperText: ''
-        })
-        setCep({
-            data: parseToCpf(student?.endereco.cep ?? ''),
-            error: false,
-            helperText: ''
-        })
         setCpf({
             data: student?.cpf ?? '',
-            error: false,
-            helperText: ''
-        })
-        setResponsibleName({
-            data: student?.nomeResponsavel ?? '',
-            error: false,
-            helperText: ''
-        })
-        setLogradouro({
-            data: student?.endereco.logradouro ?? '',
             error: false,
             helperText: ''
         })
@@ -310,24 +277,11 @@ export default function ManageStudentModal({
 
     async function updateStudent() {
         const data: CreateStudentDto = {
-            nomeCompleto: studentName.data,
+            name: studentName.data,
             cpf: cpf.data,
-            sexo: sex,
-            dataNascimento: birthDate.data.toString(),
-            nomeResponsavel: responsibleName.data,
-            tipoResponsavel: responsibleType,
-            endereco: {
-                cep: cep.data,
-                logradouro: logradouro.data,
-                numero: number?.data?.toString() ?? '',
-                bairro: bairro.data,
-                municipio: city,
-                uf: state
-            },
-            contatos: {
-                email: contactEmail.data,
-                telefones: phones.map(phone => phone.data)
-            }
+            sex: sex as Sex,
+            birthDate: birthDate.data.toString(),
+            nationality: nationality as Nationality
         }
 
         if (student) {
@@ -340,7 +294,7 @@ export default function ManageStudentModal({
 
     async function saveStudent() {
         const data: CreateStudentDto = {
-            nomeCompleto: studentName.data,
+            name: studentName.data,
             cpf: cpf.data,
             sexo: sex,
             dataNascimento: birthDate.data.toString(),

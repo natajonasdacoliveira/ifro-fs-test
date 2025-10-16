@@ -6,12 +6,10 @@ import * as React from 'react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
 import Link from 'next/link'
 import HomeIcon from '@mui/icons-material/Home';
 import PersonIcon from '@mui/icons-material/Person';
-import { Title } from "@mui/icons-material";
-import { Button } from "@mui/material";
+import { People, Title } from "@mui/icons-material";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,20 +39,26 @@ export default function RootLayout({
         <AppRouterCacheProvider>
           <Box sx={{ flexGrow: 1 }}>
             <AppBar position="static">
-              <Toolbar>
-                <h1 className="mr-auto">Gestão de Vagas em Creche</h1>
-                <Link className="mr-4 border-2 rounded-md px-4 py-2" href={'/'}>
-                  <HomeIcon></HomeIcon>
-                  Início
-                </Link>
-                <Link className="mr-4 border-2 rounded-md px-4 py-2" href={`/students`}>
+              <Toolbar className="bg-blue-400">
+                <h1 className="mr-auto font-extrabold">PROINFE</h1>
+                <div className="mr-4 border-2 rounded-full p-2">
                   <PersonIcon></PersonIcon>
-                  Gerenciar Estudantes
-                </Link>
+                </div>
               </Toolbar>
             </AppBar>
           </Box>
-          {children}
+          <div className="flex flex-nowrap gap-8">
+            <div className="w-1/5 pt-32 pl-8 flex gap-2 h-max flex-col ">
+              <Link className="text-gray-400 mr-4 shadow-md shadow-gray-500  rounded-xl p-2 px-4" href={`/`}>
+                <HomeIcon /> Início
+              </Link>
+              <Link className="text-gray-400 mr-4  shadow-md shadow-gray-500   rounded-xl p-2 px-4" href={`/students`}>
+                <People /> Alunos
+              </Link>
+            </div>
+
+            {children}
+          </div>
         </AppRouterCacheProvider>
       </body>
     </html>

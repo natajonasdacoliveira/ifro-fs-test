@@ -1,22 +1,21 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { UserService } from './user.service';
 import { ApiBody, ApiQuery, ApiResponse } from '@nestjs/swagger';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateAlunoDto } from './dto/create-user.dto';
 import validarCpf from 'validar-cpf';
 import { ContactType, Nationality, Sex } from './enum';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { UpdateAlunoDto } from './dto/update-user.dto';
 
-@Controller('user')
+@Controller('aluno')
 export class UserController {
   constructor(private readonly userService: UserService) { }
 
   @Post()
-  create(@Body() createUserDto: CreateUserDto) {
+  create(@Body() createUserDto: CreateAlunoDto) {
     if (!validarCpf(createUserDto.cpf)) {
       return "Cpf inválido"
     }
     const filterContacts = createUserDto?.contacts?.filter(contact => Object.values(ContactType).includes(contact.type))
-
     if (filterContacts.length < 1) {
       return "Informe no mínimo uma forma de contato, tipos válidos: " + JSON.stringify(Object.values(ContactType))
     }
@@ -41,7 +40,7 @@ export class UserController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateUserDto) {
+  update(@Param('id') id: string, @Body() dto: UpdateAlunoDto) {
     if (!dto.cpf || !dto.sex || !dto.nationality) {
       return "Preencha todos os campos"
     }

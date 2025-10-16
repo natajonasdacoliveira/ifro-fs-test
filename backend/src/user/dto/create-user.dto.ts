@@ -2,7 +2,7 @@ import { Nationality, Sex } from "../enum";
 import { ApiProperty } from "@nestjs/swagger";
 import { Contact } from "../entities/contact.entity";
 
-export class CreateUserDto {
+export class CreateAlunoDto {
     @ApiProperty()
     name: string;
 

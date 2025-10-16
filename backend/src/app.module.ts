@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserModule } from './user/user.module';
 import { UserController } from './user/user.controller';
-import { User } from './user/entities/user.entity';
+import { Student } from './user/entities/user.entity';
 import { Contact } from './user/entities/contact.entity';
 import { TestModule } from './test/test.module';
 
@@ -19,7 +19,7 @@ import { TestModule } from './test/test.module';
       synchronize: true,
       autoLoadEntities: true,
       entities: [
-        User,
+        Student,
         Contact
       ]
     }),

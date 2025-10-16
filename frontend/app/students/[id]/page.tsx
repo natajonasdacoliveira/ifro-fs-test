@@ -1,7 +1,7 @@
 "use client"
-import { getDetailsStudent } from "@/apis/students.api";
-import { Student } from "@/models/models";
 import React, { useEffect, useState } from "react";
+import { getDetailsStudent } from "../../../apis/students.api";
+import { Student } from "../../models/models";
 
 const StudentDetails = ({ params }: { params: { id: string } }) => {
     const { id } = params;
