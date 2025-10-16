@@ -1,8 +1,10 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { UserService } from './user.service';
-import { ApiBody, ApiQuery } from '@nestjs/swagger';
+import { ApiBody, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { CreateUserDto } from './dto/create-user.dto';
 import validarCpf from 'validar-cpf';
+import { ContactType, Nationality, Sex } from './enum';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Controller('user')
 export class UserController {
@@ -13,8 +15,16 @@ export class UserController {
     if (!validarCpf(createUserDto.cpf)) {
       return "Cpf inválido"
     }
-    if (((createUserDto?.contact?.emails?.length ?? 0) < 1) && ((createUserDto?.contact?.phones?.length ?? 0) < 1)) {
-      return "Informe no mínimo uma forma de contato"
+    const filterContacts = createUserDto?.contacts?.filter(contact => Object.values(ContactType).includes(contact.type))
+
+    if (filterContacts.length < 1) {
+      return "Informe no mínimo uma forma de contato, tipos válidos: " + JSON.stringify(Object.values(ContactType))
+    }
+    if (!Object.values(Sex).includes(createUserDto.sex)) {
+      return "Sexo inválido, válidos: " + JSON.stringify(Object.values(Sex))
+    }
+    if (!Object.values(Nationality).includes(createUserDto.nationality)) {
+      return "Nacionalidade inválida, válidos: " + JSON.stringify(Object.values(Nationality))
     }
     return this.userService.create(createUserDto);
   }
@@ -31,8 +41,25 @@ export class UserController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateUserDto) {
-    return this.userService.update(+id, updateUserDto);
+  update(@Param('id') id: string, @Body() dto: UpdateUserDto) {
+    if (!dto.cpf || !dto.sex || !dto.nationality) {
+      return "Preencha todos os campos"
+    }
+    if (!validarCpf(dto.cpf)) {
+      return "Cpf inválido"
+    }
+    const filterContacts = dto?.contacts?.filter(contact => Object.values(ContactType).includes(contact.type))
+
+    if (!filterContacts || filterContacts.length < 1) {
+      return "Informe no mínimo uma forma de contato, tipos válidos: " + JSON.stringify(Object.values(ContactType))
+    }
+    if (!Object.values(Sex).includes(dto?.sex)) {
+      return "Sexo inválido, válidos: " + JSON.stringify(Object.values(Sex))
+    }
+    if (!Object.values(Nationality).includes(dto.nationality)) {
+      return "Nacionalidade inválida, válidos: " + JSON.stringify(Object.values(Nationality))
+    }
+    return this.userService.update(+id, dto);
   }
 
   @Delete(':id')

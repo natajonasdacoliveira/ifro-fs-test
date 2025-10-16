@@ -9,5 +9,5 @@ export enum Nationality {
 }
 export enum ContactType {
     PHONE = "Phone",
-    EMAIL = "EMail"
+    EMAIL = "Email"
 }

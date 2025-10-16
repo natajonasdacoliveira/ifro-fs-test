@@ -1,14 +1,6 @@
-import { isArray, IsArray, IsDate, IsObject, IsString, Length } from "class-validator";
 import { Nationality, Sex } from "../enum";
-import { ApiBody, ApiProperty } from "@nestjs/swagger";
-
-class ContactDto {
-    @ApiProperty()
-    emails: string[];
-
-    @ApiProperty()
-    phones: string[];
-}
+import { ApiProperty } from "@nestjs/swagger";
+import { Contact } from "../entities/contact.entity";
 
 export class CreateUserDto {
     @ApiProperty()
@@ -24,12 +16,9 @@ export class CreateUserDto {
     nationality: Nationality;
 
     @ApiProperty({
-        type: ContactDto
+        type: () => [Contact]
     })
-    contact: {
-        emails: string[],
-        phones: string[]
-    }
+    contacts: Array<Contact>
 
     @ApiProperty()
     cpf: string
